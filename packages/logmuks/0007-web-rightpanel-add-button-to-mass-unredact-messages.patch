@@ -1,0 +1,108 @@
+From fd0742939d367f79b71206f15538a9881c70e260 Mon Sep 17 00:00:00 2001
+From: Logan Devine <logan@zirco.dev>
+Date: Mon, 30 Nov 2026 18:13:39 -0800
+Subject: [PATCH] web/rightpanel: add button to mass-unredact messages by a
+ user
+
+---
+ web/src/ui/rightpanel/UserInfo.tsx       |  2 +-
+ web/src/ui/rightpanel/UserModeration.tsx | 37 ++++++++++++++++++++++--
+ 2 files changed, 36 insertions(+), 3 deletions(-)
+
+diff --git a/web/src/ui/rightpanel/UserInfo.tsx b/web/src/ui/rightpanel/UserInfo.tsx
+index 182ddb05..061c065a 100644
+--- a/web/src/ui/rightpanel/UserInfo.tsx
++++ b/web/src/ui/rightpanel/UserInfo.tsx
+@@ -100,7 +100,7 @@ const UserInfo = ({ userID }: UserInfoProps) => {
+ 		{userID !== client.userID && !fakeUser && <>
+ 			<MutualRooms client={client} userID={userID}/>
+ 		</>}
+-		{!fakeUser && <UserModeration client={client} room={roomCtx?.store} member={memberEvt} userID={userID}/>}
++		{!fakeUser && <UserModeration client={client} roomCtx={roomCtx} member={memberEvt} userID={userID}/>}
+ 	</>
+ }
+ 
+diff --git a/web/src/ui/rightpanel/UserModeration.tsx b/web/src/ui/rightpanel/UserModeration.tsx
+index a2f4bc15..7ee65e82 100644
+--- a/web/src/ui/rightpanel/UserModeration.tsx
++++ b/web/src/ui/rightpanel/UserModeration.tsx
+@@ -21,6 +21,7 @@ import { MemDBEvent, MembershipAction, PowerLevelEventContent } from "@/api/type
+ import { getEventLevel, getUserLevel } from "@/util/powerlevel.ts"
+ import { getPowerLevels } from "../menu/util.ts"
+ import { BulkRedactModal, ConfirmWithMessageModal, ModalContext } from "../modal"
++import { RoomContextData } from "../roomview/roomcontext.ts"
+ import StartDMButton from "./StartDMButton.tsx"
+ import UserIgnoreButton from "./UserIgnoreButton.tsx"
+ import CheckIcon from "@/icons/check.svg?react"
+@@ -28,20 +29,23 @@ import DeleteIcon from "@/icons/delete.svg?react"
+ import BanIcon from "@/icons/gavel.svg?react"
+ import InviteIcon from "@/icons/person-add.svg?react"
+ import KickIcon from "@/icons/person-remove.svg?react"
++import RestoreTrashIcon from "@/icons/restore-trash.svg?react"
+ import PowerLevelIcon from "@/icons/shield-person.svg?react"
+ 
+ interface UserModerationProps {
+ 	userID: string;
+ 	client: Client;
+-	room: RoomStateStore | undefined;
++	roomCtx: RoomContextData | undefined;
+ 	member: MemDBEvent | null;
+ }
+ 
+ const powerSlider = localStorage.gomuks_power_slider === "true"
+ 
+-const UserModeration = ({ userID, client, member, room }: UserModerationProps) => {
++const UserModeration = ({ userID, client, member, roomCtx }: UserModerationProps) => {
++	const room: RoomStateStore | undefined = roomCtx?.store
+ 	const openModal = use(ModalContext)
+ 	const [redactRemaining, setRedactRemaining] = useState<number>(0)
++	const [unredactRemaining, setUnredactRemaining] = useState<number>(0)
+ 	const [modifiedPL, setModifiedPL] = useState<number | null>(null)
+ 	const [powerLoading, setPowerLoading] = useState<boolean>(false)
+ 	useRoomState(room, "m.room.power_levels")
+@@ -130,6 +134,27 @@ const UserModeration = ({ userID, client, member, room }: UserModerationProps) =
+ 			/>,
+ 		})
+ 	}
++	const calculateUnredactions = () => {
++		return room.timelineCache.filter((evt): evt is MemDBEvent =>
++			evt !== null && evt.room_id == room.roomID && evt.sender === userID && !!evt.redacted_by)
++	}
++	const unredactRecent = () => {
++		// we don't do a fancy modal or anything, just directly invoke the unredaction
++		if (!roomCtx) {
++			return
++		}
++
++		const eligibleEvents = calculateUnredactions()
++		setUnredactRemaining(eligibleEvents.length)
++		for (const evt of eligibleEvents) {
++			if (Object.entries(evt.content).length > 0) {
++				roomCtx.store.setViewingRedacted(evt, true)
++			} else {
++				client.requestEvent(roomCtx.store, evt.event_id, true)
++			}
++			setUnredactRemaining(prev => prev - 1)
++		}
++	}
+ 	const onClickSavePL = () => {
+ 		if (modifiedPL === null) {
+ 			return
+@@ -239,6 +264,14 @@ const UserModeration = ({ userID, client, member, room }: UserModerationProps) =
+ 				<span>{redactRemaining > 0 ? `${redactRemaining} remaining`: "Redact recent messages"}</span>
+ 			</button>
+ 		)}
++		<button
++			className="moderation-action positive"
++			onClick={unredactRecent}
++			disabled={unredactRemaining > 0}
++		>
++			<RestoreTrashIcon />
++			<span>{unredactRemaining > 0 ? `${unredactRemaining} remaining`: "Unredact recent messages"}</span>
++		</button>
+ 		<UserIgnoreButton userID={userID} client={client} />
+ 	</div>
+ }
+-- 
+2.56.1
+

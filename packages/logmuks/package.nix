@@ -49,6 +49,7 @@ gomuks-web.overrideAttrs (old: {
     ./0004-add-buttons-to-jump-to-internal-dashboards.patch
     ./0005-composer-always-hide-the-more-obvious-fingerprints.patch
     ./0006-web-add-reportban-option-to-context-menu.patch
+    ./0007-web-rightpanel-add-button-to-mass-unredact-messages.patch
   ];
 
   postPatch = (old.postPatch or "") + ''
