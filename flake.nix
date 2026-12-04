@@ -66,9 +66,6 @@
       url = "github:jdecked/twemoji";
       flake = false;
     };
-    zirco-pkgs = {
-      url = "github:zirco-lang/zrc";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    zirco-pkgs.url = "github:zirco-lang/zrc";
   };
 }
