@@ -17,6 +17,9 @@
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
 
+      # needed for working with tms-backup
+      boot.supportedFilesystems = [ "ntfs" ];
+
       hardware.enableAllFirmware = true;
 
       users.users."logn" = {
