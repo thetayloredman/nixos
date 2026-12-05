@@ -8,13 +8,14 @@ in
 
     age.secrets = lib.mkMerge [
       (lib.mkIf (config.networking.hostName == "redwood") {
-        redwood-wg-ether-privkey.file = "${secrets}/redwood-wg-ether-privkey.age";
-        redwood-wg-dn42-privkey.file = "${secrets}/redwood-wg-dn42-privkey.age";
+        redwood-wg-dc-privkey.file = "${secrets}/redwood-wg-dc-privkey.age";
+        redwood-wg-dc-psk.file = "${secrets}/redwood-wg-dc-psk.age";
       })
 
       (lib.mkIf (config.networking.hostName == "borealis") {
         ops-passwd.file = "${secrets}/ops-passwd.age";
         borealis-wg-dc-privkey.file = "${secrets}/borealis-wg-dc-privkey.age";
+        borealis-wg-dc-psk.file = "${secrets}/borealis-wg-dc-psk.age";
         borealis-cloudflare-acme.file = "${secrets}/borealis-cloudflare-acme.age";
         gatus-env.file = "${secrets}/gatus-env.age";
         pbs-password-hash.file = "${secrets}/pbs-password-hash.age";

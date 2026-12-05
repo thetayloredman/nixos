@@ -13,6 +13,7 @@
       peers = [
         {
           publicKey = "YEwRVsDA94ukNItNZWK2L1Sd+Ht/41Y3m8q2piORbW8=";
+          presharedKeyFile = config.age.secrets.borealis-wg-dc-psk.path;
           allowedIPs = [
             "10.65.0.0/16"
             "10.70.0.3/24"
