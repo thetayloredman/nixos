@@ -16,6 +16,13 @@
 
     services.logind.settings.Login.HandleLidSwitch = "ignore";
 
+    services.zfs.autoScrub = {
+      enable = true;
+      interval = "monthly";
+      pools = [ ];
+      randomizedDelaySec = "30min";
+    };
+
     system.stateVersion = "26.05";
   };
 }
