@@ -1,0 +1,13 @@
+diff --git a/daemon/src/calibration/curve.rs b/daemon/src/calibration/curve.rs
+index cd9af3a0c..940a46724 100644
+--- a/daemon/src/calibration/curve.rs
++++ b/daemon/src/calibration/curve.rs
+@@ -29,7 +29,7 @@ pub const UP_SWEEP_DENSE_RANGE_END_DUTY: Duty = 30;
+
+ /// Up-sweep duty at which a non-spinning fan is declared unresponsive
+ /// and the sweep is aborted. 50% is well above any real PWM fan's start.
+-pub const UNRESPONSIVE_ABORT_DUTY: Duty = 50;
++pub const UNRESPONSIVE_ABORT_DUTY: Duty = 90;
+
+ /// Sample cap enforced at deserialization to guard against pathological data.
+ pub const MAX_SAMPLES_PER_CURVE: usize = 128;
