@@ -57,17 +57,15 @@ in
       ];
 
       age.secrets = lib.mkMerge [
-        (lib.mkIf (hostName == "macbook") {
+        (lib.mkIf (hostName == "macbook" || hostName == "redwood") {
           irc-hackint-sasl-password = {
             file = "${secrets}/irc-hackint-sasl-password.age";
             path = "${config.home.homeDirectory}/.secrets/irc-hackint-sasl-password";
           };
-        })
 
-        (lib.mkIf (hostName == "redwood") {
-          irc-hackint-sasl-password = {
-            file = "${secrets}/irc-hackint-sasl-password.age";
-            path = "${config.home.homeDirectory}/.secrets/irc-hackint-sasl-password";
+          irc-libera-sasl-password = {
+            file = "${secrets}/irc-libera-sasl-password.age";
+            path = "${config.home.homeDirectory}/.secrets/irc-libera-sasl-password";
           };
         })
       ];
