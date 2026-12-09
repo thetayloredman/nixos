@@ -7,6 +7,7 @@
       nix
       fonts
       ghostty
+      halloy
     ];
   };
 }

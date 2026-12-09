@@ -64,6 +64,7 @@
       profile-multimedia
       profile-devel
       niri
+      halloy
     ];
 
     home.packages = with pkgs; [
