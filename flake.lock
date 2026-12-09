@@ -843,11 +843,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796434779,
-        "narHash": "sha256-5IXFCJr5yN3xnEUe2bKXkCXtiWYTgIzNwZa8VzCu32U=",
+        "lastModified": 1796845679,
+        "narHash": "sha256-r5q5BHbnb2DHy1W4YBCtaHl+jsOxyyF6E6iPa1AynYs=",
         "ref": "refs/heads/main",
-        "rev": "fd8a39641b9708d07551dd547a57886219db2ed9",
-        "revCount": 20,
+        "rev": "1b65f68b023ab8ce8e560881ed6028e6a80c8cae",
+        "revCount": 23,
         "type": "git",
         "url": "file:./secrets"
       },

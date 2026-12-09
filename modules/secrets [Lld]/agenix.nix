@@ -3,16 +3,17 @@ let
   inherit (inputs) secrets;
 in
 {
-  flake.modules.nixos.secrets = { lib, config, ... }: {
+  flake.modules.nixos.secrets = { lib, hostName, ... }: {
     imports = [ inputs.agenix.nixosModules.default ];
 
     age.secrets = lib.mkMerge [
-      (lib.mkIf (config.networking.hostName == "redwood") {
+      (lib.mkIf (hostName == "redwood") {
         redwood-wg-dc-privkey.file = "${secrets}/redwood-wg-dc-privkey.age";
         redwood-wg-dc-psk.file = "${secrets}/redwood-wg-dc-psk.age";
+        irc-hackint-sasl-password.file = "${secrets}/irc-hackint-sasl-password.age";
       })
 
-      (lib.mkIf (config.networking.hostName == "borealis") {
+      (lib.mkIf (hostName == "borealis") {
         ops-passwd.file = "${secrets}/ops-passwd.age";
         borealis-wg-dc-privkey.file = "${secrets}/borealis-wg-dc-privkey.age";
         borealis-wg-dc-psk.file = "${secrets}/borealis-wg-dc-psk.age";
@@ -28,7 +29,7 @@ in
       })
 
       # hesdc-gatus
-      (lib.mkIf (config.networking.hostName == "gatus") {
+      (lib.mkIf (hostName == "hesdc-gatus") {
         gatus-env.file = "${secrets}/gatus-env.age";
       })
     ];
@@ -36,7 +37,13 @@ in
   };
 
   flake.modules.homeManager.secrets =
-    { pkgs, ... }:
+    {
+      lib,
+      hostName,
+      config,
+      pkgs,
+      ...
+    }:
     let
       system = pkgs.stdenv.hostPlatform.system;
       agenix = inputs.agenix.packages.${system}.default;
@@ -44,5 +51,12 @@ in
     {
       imports = [ inputs.agenix.homeManagerModules.default ];
       home.packages = [ agenix ];
+
+      age.identityPaths = [
+        "${config.home.homeDirectory}/.ssh/agenix_home_ed25519"
+      ];
+
+      age.secrets = lib.mkMerge [
+      ];
     };
 }

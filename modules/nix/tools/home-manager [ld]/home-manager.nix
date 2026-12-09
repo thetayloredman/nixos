@@ -1,7 +1,7 @@
 { inputs, ... }:
 let
   home-manager-config =
-    { lib, ... }:
+    { hostName, ... }:
     {
       home-manager = {
         verbose = true;
@@ -9,6 +9,7 @@ let
         useGlobalPkgs = true;
         backupFileExtension = "backup";
         overwriteBackup = true;
+        extraSpecialArgs.hostName = hostName;
       };
     };
 in
