@@ -31,6 +31,7 @@
     // builtins.mapAttrs (name: value: {
       imports = value._module.args.modules ++ [
         {
+          _module.args.hostName = name;
           deployment = config.colmena.${name};
         }
       ];
