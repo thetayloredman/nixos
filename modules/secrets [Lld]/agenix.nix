@@ -1,6 +1,6 @@
 { inputs, ... }:
 let
-  inherit (inputs) secrets;
+  secrets = "${inputs.self}/secrets";
 in
 {
   flake.modules.nixos.secrets = { lib, hostName, ... }: {

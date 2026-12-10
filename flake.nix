@@ -50,10 +50,7 @@
       url = "git+https://git.char.systems/PipeMix/PipeMix-Rust-Tools";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    secrets = {
-      url = "git+file:./secrets";
-      flake = false;
-    };
+    self.submodules = true;
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";

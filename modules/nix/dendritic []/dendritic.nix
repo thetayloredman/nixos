@@ -1,6 +1,8 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
+    self.submodules = true;
+
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-file.url = "github:denful/flake-file";
     import-tree.url = "github:denful/import-tree";

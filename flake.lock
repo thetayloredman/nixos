@@ -743,7 +743,6 @@
         "noctalia": "noctalia",
         "pipemix-pipeette": "pipemix-pipeette",
         "pipemix-tools": "pipemix-tools",
-        "secrets": "secrets",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix",
         "twemoji-src": "twemoji-src",
@@ -816,22 +815,6 @@
         "ref": "nightly",
         "repo": "rust-analyzer",
         "type": "github"
-      }
-    },
-    "secrets": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796873540,
-        "narHash": "sha256-p+HyBpVJYMcaq33j8HMqkhELvAK0MPwOQBmV3/5Vb2c=",
-        "ref": "refs/heads/main",
-        "rev": "b72b4b47021af27f7e2be55b232b2fe5bbad1869",
-        "revCount": 25,
-        "type": "git",
-        "url": "file:./secrets"
-      },
-      "original": {
-        "type": "git",
-        "url": "file:./secrets"
       }
     },
     "stable": {
