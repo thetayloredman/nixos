@@ -14,11 +14,11 @@ let
 in
 gomuks-web.overrideAttrs (old: {
   src = old.src // gomuks-src;
-  vendorHash = "sha256-Cs3Pid4b6MMej1cZIj8HQHeFMkp9PRu0RG0JGBBYB1Y=";
+  vendorHash = "sha256-V8NEW7NWNVIjNUWcbJ9Zl8cnQlu/LO1TUu8pdhDq3hI=";
   env = old.env // {
     npmDeps = fetchNpmDeps {
       src = "${gomuks-src}/web";
-      hash = "sha256-bb4ADnS/l8aGJFzVeljTYrc1WEeQeq8iqvCOlMeGiVY=";
+      hash = "sha256-JbrY5NuX5418264KpnAw1as4KRrdpak6AGFEI4rjFcc=";
     };
   };
 
