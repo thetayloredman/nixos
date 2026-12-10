@@ -33,6 +33,8 @@
         imports = [
           inputs.self.modules.homeManager.profile-workstation
         ];
+        home.username = "logn";
+        home.homeDirectory = "/home/logn";
       };
 
       system.stateVersion = "26.05";

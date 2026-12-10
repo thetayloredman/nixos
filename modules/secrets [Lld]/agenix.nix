@@ -10,7 +10,6 @@ in
       (lib.mkIf (hostName == "redwood") {
         redwood-wg-dc-privkey.file = "${secrets}/redwood-wg-dc-privkey.age";
         redwood-wg-dc-psk.file = "${secrets}/redwood-wg-dc-psk.age";
-        irc-hackint-sasl-password.file = "${secrets}/irc-hackint-sasl-password.age";
       })
 
       (lib.mkIf (hostName == "borealis") {
