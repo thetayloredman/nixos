@@ -18,6 +18,7 @@
               username = "LogN";
               password_file = config.age.secrets.irc-hackint-sasl-password.path;
             };
+            max_connection_attempts = 1;
           };
 
           Libera = {
@@ -35,6 +36,7 @@
               username = "LogN";
               password_file = config.age.secrets.irc-libera-sasl-password.path;
             };
+            max_connection_attempts = 1;
           };
         };
       };
