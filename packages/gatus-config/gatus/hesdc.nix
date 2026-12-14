@@ -35,6 +35,7 @@ import ./base.nix { inherit lib; } "hesdc"
         (http.get "Zirco Book" "https://book.zirco.dev")
         (http.get "ShareX" "https://x.zirco.dev/")
         (http.get "Hedgedoc" "https://hedgedoc.zirco.dev/")
+        (http.get "Mastodon" "https://fedi.zirco.dev/")
         (http.options "Noyo API" "https://api.noyotheater.com/api/v1")
       ])
 
