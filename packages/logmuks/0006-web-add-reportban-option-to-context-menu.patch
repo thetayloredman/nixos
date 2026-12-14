@@ -1,13 +1,27 @@
-From fdb2adfa084d4e809b9c884fb4a1323dd1fe7a89 Mon Sep 17 00:00:00 2001
+From ea6717df9fce1f2d340f012cd34d02b22a58f637 Mon Sep 17 00:00:00 2001
 From: Logan Devine <logan@zirco.dev>
 Date: Sat, 21 Nov 2026 16:04:53 -0800
-Subject: [PATCH 6/6] web: add reportban option to context menu
+Subject: [PATCH] web: add reportban option to context menu
 
 ---
+ web/src/ui/menu/usePrimaryItems.tsx          |  2 +-
  web/src/ui/menu/useSecondaryItems.tsx        | 21 +++++++++++++++++---
  web/src/ui/modal/ConfirmWithMessageModal.tsx |  3 ++-
- 2 files changed, 20 insertions(+), 4 deletions(-)
+ 3 files changed, 21 insertions(+), 5 deletions(-)
 
+diff --git a/web/src/ui/menu/usePrimaryItems.tsx b/web/src/ui/menu/usePrimaryItems.tsx
+index d6c45917..dd28d314 100644
+--- a/web/src/ui/menu/usePrimaryItems.tsx
++++ b/web/src/ui/menu/usePrimaryItems.tsx
+@@ -124,7 +124,7 @@ export const usePrimaryItems = (
+ 		closeModal()
+ 	}
+ 	const onClickMore = (mevt: React.MouseEvent<HTMLButtonElement>) => {
+-		const moreMenuHeight = 5 * 40
++		const moreMenuHeight = 7 * 40
+ 		setForceOpen!(true)
+ 		openModal({
+ 			content: <EventExtraMenu
 diff --git a/web/src/ui/menu/useSecondaryItems.tsx b/web/src/ui/menu/useSecondaryItems.tsx
 index 219b8dc7..665e9b2c 100644
 --- a/web/src/ui/menu/useSecondaryItems.tsx
@@ -95,5 +109,5 @@ index ed94d42f..49a62a4a 100644
  		{...props}
  		confirmArgs={confirmArgs}
 -- 
-2.56.0
+2.56.1
 
