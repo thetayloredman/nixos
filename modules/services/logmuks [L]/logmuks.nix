@@ -58,6 +58,11 @@
         after = [ "network.target" ];
         wantedBy = [ "multi-user.target" ];
 
+        environment = {
+          GOMUKS_ROOT = "/var/lib/gomuks/${name}";
+          GOMUKS_CACHE_HOME = "/var/lib/gomuks/cache";
+        };
+
         serviceConfig = {
           Type = "simple";
 
@@ -67,13 +72,13 @@
           WorkingDirectory = "/var/lib/gomuks/${name}";
 
           ExecStart = "${logmuks}/bin/gomuks-web";
-          Environment = "GOMUKS_ROOT=/var/lib/gomuks/${name}";
 
           Restart = "always";
           RestartSec = "5s";
 
           ReadWritePaths = [
             "/var/lib/gomuks/${name}"
+            "/var/lib/gomuks/cache"
           ];
           ProtectSystem = "strict";
           ProtectHome = true;
