@@ -46,6 +46,7 @@
       gs = "git stash";
       grs = "git restore";
       grss = "git restore --staged";
+      gicp = "git cherry-pick";
     };
   };
 }
