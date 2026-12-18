@@ -15,6 +15,9 @@
       boot.loader.efi.canTouchEfiVariables = true;
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
+      # d8:bb:c1:08:14:c3
+      networking.interfaces.enp42s0.wakeOnLan.enable = true;
+
       # needed for working with tms-backup
       boot.supportedFilesystems = [ "ntfs" ];
 
