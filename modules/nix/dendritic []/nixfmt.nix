@@ -4,12 +4,12 @@
     url = "github:numtide/treefmt-nix";
     inputs.nixpkgs.follows = "nixpkgs";
   };
-  flake-file.formatter = { pkgs, ... }: pkgs.nixfmt;
 
   imports = [ inputs.treefmt-nix.flakeModule ];
 
   perSystem.treefmt = {
     projectRootFile = "flake.nix";
+    programs.keep-sorted.enable = true;
     programs.nixfmt.enable = true;
   };
 }
