@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 {
   flake.modules.homeManager.profile-devel = { pkgs, ... }: {
     imports = with inputs.self.modules.homeManager; [
@@ -10,8 +10,8 @@
     ];
     home.packages = with pkgs; [
       gh
-      matrix-rig
       resolvematrix
+      self.packages.${stdenv.hostPlatform.system}.matrix-rig-cl
     ];
   };
 
