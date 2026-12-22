@@ -14,7 +14,7 @@ let
 in
 gomuks-web.overrideAttrs (old: {
   src = old.src // gomuks-src;
-  vendorHash = "sha256-838ZwBCkSG5h/oN/2FQ0zc7tAhkaufjkvVAZoIBeZNQ=";
+  vendorHash = "sha256-r1h6hEFF4AM7iXU0AyA8TvaoESm26swg8TecCt4MKeA=";
   env = old.env // {
     npmDeps = fetchNpmDeps {
       src = "${gomuks-src}/web";
@@ -26,7 +26,7 @@ gomuks-web.overrideAttrs (old: {
     (fetchpatch {
       # add support for MSC4441 profile notes
       url = "https://github.com/gomuks/gomuks/pull/744.patch";
-      hash = "sha256-FE1lQgbfRnpwNA9tZWOK5TGztNDT4Ym8iYlYVkmOu7M=";
+      hash = "sha256-yOAg3mrKlBfeSBjDpBWcfQA0qO37FwKw4wjzudbNC58=";
     })
     (fetchpatch {
       # banners idk
