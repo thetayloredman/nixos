@@ -26,7 +26,7 @@ gomuks-web.overrideAttrs (old: {
     (fetchpatch {
       # add support for MSC4441 profile notes
       url = "https://github.com/gomuks/gomuks/pull/744.patch";
-      hash = "sha256-yOAg3mrKlBfeSBjDpBWcfQA0qO37FwKw4wjzudbNC58=";
+      hash = "sha256-Mhvn+GqO9U7YVpU7B1oNPh+HV/i+TN/hFy99wTrWumc=";
     })
     (fetchpatch {
       # banners idk
