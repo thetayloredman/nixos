@@ -343,11 +343,11 @@
     "gomuks-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797899027,
-        "narHash": "sha256-2Aybp9mibrr5Kbxc0gqcGskkshGi63QpOEf5L0nx/Bc=",
+        "lastModified": 1797981743,
+        "narHash": "sha256-JIS3XKfCVcLcaU7Wnqsp1uquTCdsUpctshRV0auxnU0=",
         "owner": "gomuks",
         "repo": "gomuks",
-        "rev": "99cd0633875f74e15cb55c1e7ea62c5f56f95867",
+        "rev": "c3245a712d6457f6489078e23f55bba3a878ba7b",
         "type": "github"
       },
       "original": {
