@@ -6,7 +6,12 @@
       open = false;
       modesetting.enable = true;
       powerManagement.enable = true;
-      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      # mitigate https://github.com/NixOS/nixpkgs/issues/607411
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_580.overrideAttrs (old: {
+        postPatch = ''
+          patch -d kernel -p1 < ${./patches/nvidia-580-linux-7.4.patch}
+        '';
+      });
     };
   };
 }
