@@ -560,6 +560,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-fix-607411": {
+      "locked": {
+        "lastModified": 1798314587,
+        "narHash": "sha256-Sf2XI96erD8OoBR9dC3ozOL3n4JIWElq6BiTZRbvIv4=",
+        "owner": "Kiskae",
+        "repo": "nixpkgs",
+        "rev": "d4c72de3fea85002cd381cd6456dd36e7f3d1fde",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Kiskae",
+        "ref": "nvidia/580.196.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795928076,
@@ -743,6 +759,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-fix-607411": "nixpkgs-fix-607411",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "pipemix-pipeette": "pipemix-pipeette",
