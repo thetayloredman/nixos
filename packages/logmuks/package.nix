@@ -29,6 +29,12 @@ gomuks-web.overrideAttrs (old: {
       hash = "sha256-Mhvn+GqO9U7YVpU7B1oNPh+HV/i+TN/hFy99wTrWumc=";
     })
     (fetchpatch {
+      # archivemuks: skip rooms without metadata in sync
+      # fixes https://github.com/gomuks/gomuks/issues/777
+      url = "https://github.com/gomuks/gomuks/pull/789.patch";
+      hash = "sha256-TRezlOo5zb8pqfG/DhPrMJBKSe46tQTbCkB6ECbJNrs=";
+    })
+    (fetchpatch {
       # banners idk
       url = "https://git.squarebowl.club/plate/gomuks/commit/7ab5263153a55f25bb288b126964b1fcbee8e550.patch";
       hash = "sha256-Sc13mAyaqgrzOvGqvQ3FJ1scHy4+RFg6xaOE7kP/tuo=";
