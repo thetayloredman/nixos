@@ -1,16 +1,18 @@
 {
   lib,
   fetchpatch,
-  callPackage,
+  fetchurl,
   fetchNpmDeps,
 
   gomuks-web,
   gomuks-src,
-  twemoji-src,
 }:
 
 let
-  twemoji-fonts = callPackage ./twemoji-fonts.nix { inherit twemoji-src; };
+  twemoji-ttf = fetchurl {
+    url = "https://github.com/thetayloredman/twemoji-ttf/releases/download/v17.0.3/twemoji-colrv0.ttf";
+    hash = "sha256-Mre2EXxwAaBDWYVU54qZM1oidmYF14CixTqS7Fw4atM=";
+  };
 in
 gomuks-web.overrideAttrs (old: {
   src = old.src // gomuks-src;
@@ -60,6 +62,6 @@ gomuks-web.overrideAttrs (old: {
 
   postPatch = (old.postPatch or "") + ''
     mkdir -p web/public/fonts
-    cp ${twemoji-fonts}/share/fonts/truetype/twemoji-colrv0.ttf web/public/fonts/
+    cp ${twemoji-ttf} web/public/fonts/
   '';
 })

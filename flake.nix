@@ -60,10 +60,6 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    twemoji-src = {
-      url = "github:jdecked/twemoji";
-      flake = false;
-    };
     zirco-pkgs.url = "github:zirco-lang/zrc";
   };
 }

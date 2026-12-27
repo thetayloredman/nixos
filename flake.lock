@@ -766,7 +766,6 @@
         "pipemix-tools": "pipemix-tools",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix",
-        "twemoji-src": "twemoji-src",
         "zirco-pkgs": "zirco-pkgs"
       }
     },
@@ -1015,22 +1014,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "twemoji-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1780352164,
-        "narHash": "sha256-qgdguv5/EhjLlKxIvvQF7+s+AkY7KnFhaKRziOR1hhY=",
-        "owner": "jdecked",
-        "repo": "twemoji",
-        "rev": "b6b55fef1e8636b540a6d016a4729ca8cdf2e60b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jdecked",
-        "repo": "twemoji",
         "type": "github"
       }
     },
