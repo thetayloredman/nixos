@@ -1,10 +1,7 @@
 { ... }: {
-  flake.modules.nixos.obs = { pkgs, ... }: {
+  flake.modules.nixos.obs = {
     programs.obs-studio = {
       enable = true;
-
-      # NVIDIA hardware acceleration support
-      package = pkgs.obs-studio.override { cudaSupport = true; };
 
       enableVirtualCamera = true;
 
