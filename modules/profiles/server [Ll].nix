@@ -10,6 +10,8 @@
     ];
 
     networking.networkmanager.enable = true;
+    services.resolved.enable = true;
+    networking.useNetworkd = true;
   };
 
   flake.modules.homeManager.profile-server = {

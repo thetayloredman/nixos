@@ -1,27 +1,46 @@
 { ... }: {
   flake.modules.nixos.juno = { config, ... }: {
-    networking.wg-quick.interfaces.wg-dc = {
-      autostart = true;
+    age.secrets.juno-wg-dc-privkey.owner = "systemd-network";
+    age.secrets.juno-wg-dc-psk.owner = "systemd-network";
 
-      address = [ "10.70.0.6/32" ];
-      dns = [
-        "10.65.0.2"
-        "dc.zirco.dev"
-      ];
-      privateKeyFile = config.age.secrets.juno-wg-dc-privkey.path;
+    systemd.network = {
+      netdevs."50-wg-dc" = {
+        netdevConfig = {
+          Name = "wg-dc";
+          Kind = "wireguard";
+        };
 
-      peers = [
-        {
-          publicKey = "YEwRVsDA94ukNItNZWK2L1Sd+Ht/41Y3m8q2piORbW8=";
-          presharedKeyFile = config.age.secrets.juno-wg-dc-psk.path;
-          allowedIPs = [
-            "10.65.0.0/16"
-            "10.70.0.3/24"
-          ];
-          endpoint = "dc.zirco.dev:51820";
-          persistentKeepalive = 25;
-        }
-      ];
+        wireguardConfig = {
+          PrivateKeyFile = config.age.secrets.juno-wg-dc-privkey.path;
+          RouteTable = "main";
+        };
+
+        wireguardPeers = [
+          {
+            PublicKey = "YEwRVsDA94ukNItNZWK2L1Sd+Ht/41Y3m8q2piORbW8=";
+            PresharedKeyFile = config.age.secrets.juno-wg-dc-psk.path;
+            AllowedIPs = [
+              "10.65.0.0/16"
+              "10.70.0.0/24"
+            ];
+            Endpoint = "hesdc.zirco.dev:51820";
+            PersistentKeepalive = 25;
+          }
+        ];
+      };
+
+      networks."50-wg-dc" = {
+        matchConfig.Name = "wg-dc";
+        address = [ "10.70.0.6/32" ];
+
+        linkConfig.ActivationPolicy = "up";
+        dns = [
+          "10.65.0.2"
+          "10.65.0.3"
+        ];
+        domains = [ "~dc.zirco.dev" ];
+      };
     };
+
   };
 }

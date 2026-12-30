@@ -18,6 +18,8 @@
 
     security.rtkit.enable = true;
     networking.firewall.enable = true;
+    services.resolved.enable = true;
+    networking.useNetworkd = true;
 
     programs.firefox.enable = true;
     programs.mtr.enable = true;
