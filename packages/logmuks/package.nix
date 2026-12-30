@@ -16,11 +16,11 @@ let
 in
 gomuks-web.overrideAttrs (old: {
   src = old.src // gomuks-src;
-  vendorHash = "sha256-r1h6hEFF4AM7iXU0AyA8TvaoESm26swg8TecCt4MKeA=";
+  vendorHash = "sha256-qKxPB0RufpxEm1bBuOm0gzygsAIUxpavoA5xUGZapjI=";
   env = old.env // {
     npmDeps = fetchNpmDeps {
       src = "${gomuks-src}/web";
-      hash = "sha256-5Es2Eq0xfzoB9RzGqn3xdlX2xeo+OjpGl3wDeXqrBlc=";
+      hash = "sha256-g/dkwPqVcbvY+Sy2jA9kzfgnTwvQf3/BKqQovSgIVqc=";
     };
   };
 
@@ -29,12 +29,6 @@ gomuks-web.overrideAttrs (old: {
       # add support for MSC4441 profile notes
       url = "https://github.com/gomuks/gomuks/pull/744.patch";
       hash = "sha256-Mhvn+GqO9U7YVpU7B1oNPh+HV/i+TN/hFy99wTrWumc=";
-    })
-    (fetchpatch {
-      # archivemuks: skip rooms without metadata in sync
-      # fixes https://github.com/gomuks/gomuks/issues/777
-      url = "https://github.com/gomuks/gomuks/pull/789.patch";
-      hash = "sha256-TRezlOo5zb8pqfG/DhPrMJBKSe46tQTbCkB6ECbJNrs=";
     })
     (fetchpatch {
       # banners idk
