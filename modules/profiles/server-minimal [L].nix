@@ -5,6 +5,8 @@
       secrets
     ];
 
+    environment.enableAllTerminfo = true;
+
     nix.gc = {
       automatic = true;
       dates = "weekly";

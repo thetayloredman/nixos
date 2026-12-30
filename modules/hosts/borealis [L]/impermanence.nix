@@ -8,7 +8,6 @@
       hideMounts = true;
       directories = [
         "/root"
-        "/etc/nixos"
         "/etc/ssh"
         "/var/lib"
         "/var/log"

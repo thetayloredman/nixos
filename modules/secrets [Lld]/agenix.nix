@@ -27,6 +27,12 @@ in
         };
       })
 
+      (lib.mkIf (hostName == "juno") {
+        ops-passwd.file = "${secrets}/ops-passwd.age";
+        juno-wg-dc-privkey.file = "${secrets}/juno-wg-dc-privkey.age";
+        juno-wg-dc-psk.file = "${secrets}/juno-wg-dc-psk.age";
+      })
+
       # hesdc-gatus
       (lib.mkIf (hostName == "hesdc-gatus") {
         gatus-env.file = "${secrets}/gatus-env.age";

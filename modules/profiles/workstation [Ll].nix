@@ -14,6 +14,8 @@
       theming
     ];
 
+    environment.enableAllTerminfo = true;
+
     security.rtkit.enable = true;
     networking.firewall.enable = true;
 
