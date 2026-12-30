@@ -21,6 +21,8 @@
         docker
       ];
 
+      age.secrets.pbs-password-hash.file = "${inputs.self}/secrets/pbs-password-hash.age";
+
       virtualisation.oci-containers = {
         backend = "docker";
         containers.pbs = {

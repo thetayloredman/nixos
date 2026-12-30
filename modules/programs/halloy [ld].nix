@@ -1,5 +1,16 @@
-{ ... }: {
+{ self, ... }: {
   flake.modules.homeManager.halloy = { config, ... }: {
+    age.secrets = {
+      irc-hackint-sasl-password = {
+        file = "${self}/secrets/irc-hackint-sasl-password.age";
+        path = "${config.home.homeDirectory}/.secrets/irc-hackint-sasl-password";
+      };
+      irc-libera-sasl-password = {
+        file = "${self}/secrets/irc-libera-sasl-password.age";
+        path = "${config.home.homeDirectory}/.secrets/irc-libera-sasl-password";
+      };
+    };
+
     programs.halloy = {
       enable = true;
       settings = {

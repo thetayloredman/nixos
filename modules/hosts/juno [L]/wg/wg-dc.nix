@@ -1,7 +1,13 @@
-{ ... }: {
+{ self, ... }: {
   flake.modules.nixos.juno = { config, ... }: {
-    age.secrets.juno-wg-dc-privkey.owner = "systemd-network";
-    age.secrets.juno-wg-dc-psk.owner = "systemd-network";
+    age.secrets.juno-wg-dc-privkey = {
+      file = "${self}/secrets/juno-wg-dc-privkey.age";
+      owner = "systemd-network";
+    };
+    age.secrets.juno-wg-dc-psk = {
+      file = "${self}/secrets/juno-wg-dc-psk.age";
+      owner = "systemd-network";
+    };
 
     systemd.network = {
       netdevs."50-wg-dc" = {

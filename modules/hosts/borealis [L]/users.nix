@@ -1,5 +1,7 @@
-{ inputs, ... }: {
+{ inputs, self, ... }: {
   flake.modules.nixos.borealis = { pkgs, config, ... }: {
+    age.secrets.ops-passwd.file = "${self}/secrets/ops-passwd.age";
+
     users.users.root = {
       hashedPasswordFile = config.age.secrets.ops-passwd.path;
     };

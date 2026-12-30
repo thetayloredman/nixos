@@ -1,8 +1,14 @@
-{ ... }:
+{ self, ... }:
 {
   flake.modules.nixos.redwood = { config, ... }: {
-    age.secrets.redwood-wg-dc-privkey.owner = "systemd-network";
-    age.secrets.redwood-wg-dc-psk.owner = "systemd-network";
+    age.secrets.redwood-wg-dc-privkey = {
+      file = "${self}/secrets/redwood-wg-dc-privkey.age";
+      owner = "systemd-network";
+    };
+    age.secrets.redwood-wg-dc-psk = {
+      file = "${self}/secrets/redwood-wg-dc-psk.age";
+      owner = "systemd-network";
+    };
 
     systemd.network = {
       netdevs."50-wg-dc" = {

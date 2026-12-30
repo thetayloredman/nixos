@@ -139,13 +139,15 @@
       };
       networking.firewall.allowedTCPPorts = [ 443 ];
 
+      age.secrets.logmuks-cloudflare-acme.file = "${self}/secrets/logmuks-cloudflare-acme.age";
+
       security.acme = {
         acceptTerms = true;
         email = "infrastructure@zirco.dev";
         certs."muks.zirco.dev" = {
           extraDomainNames = [ "*.muks.zirco.dev" ];
           dnsProvider = "cloudflare";
-          environmentFile = config.age.secrets.borealis-cloudflare-acme.path;
+          environmentFile = config.age.secrets.logmuks-cloudflare-acme.path;
           group = "haproxy";
           reloadServices = [ "haproxy" ];
           postRun = ''

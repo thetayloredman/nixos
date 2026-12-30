@@ -1,7 +1,14 @@
-{ ... }: {
+{ self, ... }: {
   flake.modules.nixos.synapse-db-wal-archiver =
     { pkgs, config, ... }:
     {
+      age.secrets.synapse-db-wal-archiver-pgpass = {
+        file = "${self}/secrets/synapse-db-wal-archiver-pgpass.age";
+        owner = "postgres";
+        group = "postgres";
+        mode = "0400";
+      };
+
       systemd.tmpfiles.rules = [
         "d /hdd/synapse-archive 0750 postgres postgres -"
         "d /hdd/synapse-archive/wal 0750 postgres postgres -"

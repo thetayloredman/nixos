@@ -17,6 +17,8 @@
       };
 
       config = {
+        age.secrets.gatus-env.file = "${self}/secrets/gatus-env.age";
+
         services.gatus = {
           enable = true;
           configFile = gatus-config.${cfg.config-name};

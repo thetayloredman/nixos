@@ -1,7 +1,13 @@
-{ ... }: {
+{ self, ... }: {
   flake.modules.nixos.borealis = { config, ... }: {
-    age.secrets.borealis-wg-dc-privkey.owner = "systemd-network";
-    age.secrets.borealis-wg-dc-psk.owner = "systemd-network";
+    age.secrets.borealis-wg-dc-privkey = {
+      file = "${self}/secrets/borealis-wg-dc-privkey.age";
+      owner = "systemd-network";
+    };
+    age.secrets.borealis-wg-dc-psk = {
+      file = "${self}/secrets/borealis-wg-dc-psk.age";
+      owner = "systemd-network";
+    };
 
     systemd.network = {
       netdevs."50-wg-dc" = {
