@@ -16,7 +16,6 @@ import ./base.nix { inherit lib; } "borealis"
 
       (map (withGroup "Services") [
         (http.get "Pastebin" "https://paste.zirco.dev")
-        (http.get "Playground" "https://play.zirco.dev")
         (http.get "zirco.dev" "https://zirco.dev")
       ])
 

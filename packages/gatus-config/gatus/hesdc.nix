@@ -7,6 +7,7 @@ import ./base.nix { inherit lib; } "hesdc"
 
       (map (withGroup "Core") [
         (icmp.ping "DC-Borealis VPN Tunnel" "10.70.0.5")
+        (icmp.ping "DC-Juno VPN Tunnel" "10.70.0.6")
         (icmp.ping "Router 1" "10.65.0.31")
         (icmp.ping "Router 2" "10.65.0.32")
         (icmp.ping "DHCP 1" "10.65.0.10")
@@ -29,7 +30,6 @@ import ./base.nix { inherit lib; } "hesdc"
 
       (map (withGroup "Services") [
         (http.get "Pastebin" "https://paste.zirco.dev")
-        (http.get "Playground" "https://play.zirco.dev")
         (http.get "zirco.dev" "https://zirco.dev")
         (http.get "Zirco Book" "https://book.zirco.dev")
         (http.get "ShareX" "https://x.zirco.dev/")
