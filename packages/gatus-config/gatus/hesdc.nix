@@ -41,7 +41,6 @@ import ./base.nix { inherit lib; } "hesdc"
       (map (withGroup "Matrix") [
         (matrix "zirco.dev" true)
         (matrix "uwu.zirco.dev" true)
-        (matrix "ispresencefixedyet.com" true)
 
         (http.options "Synapse Master" "https://matrix.zirco.dev/_matrix/client/v3/keys/query")
         (http.options "Synapse Media" "https://matrix.zirco.dev/_matrix/media/")
