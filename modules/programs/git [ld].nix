@@ -35,11 +35,6 @@
             + "done";
         };
         commit.gpgsign = true;
-        format.pretty =
-          "format:commit: %C(auto)%h%d%n"
-          + "Author: %C(brightgreen)%an%Creset %C(dim normal)<%ae>%C(auto)%n"
-          + "Date:   %C(brightblue)%ad%C(auto) (%C(blue)%ar%C(auto))%n%n"
-          + "%w(76,4,4)%B%-%n";
       };
     };
 
