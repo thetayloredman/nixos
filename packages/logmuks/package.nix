@@ -56,6 +56,6 @@ gomuks-web.overrideAttrs (old: {
 
   postPatch = (old.postPatch or "") + ''
     mkdir -p web/public/fonts
-    cp ${twemoji-ttf} web/public/fonts/
+    cp ${twemoji-ttf} web/public/fonts/twemoji-colrv0.ttf
   '';
 })
